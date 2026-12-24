@@ -1,9 +1,9 @@
-# Crea servicios con costo. Revisa los precios antes de aplicar el Blueprint.
+# Plan gratuito para la web. Crea la base de datos por separado en Neon.
 services:
   - type: web
     name: casacuenta
     runtime: docker
-    plan: 0.5c-512mb
+    plan: free
     healthCheckPath: /up
     envVars:
       - key: APP_NAME
@@ -19,15 +19,10 @@ services:
       - key: DB_CONNECTION
         value: pgsql
       - key: DB_URL
-        fromDatabase:
-          name: casacuenta-db
-          property: connectionString
+        sync: false
       - key: SESSION_DRIVER
         value: database
       - key: CACHE_STORE
         value: database
       - key: QUEUE_CONNECTION
         value: sync
-databases:
-  - name: casacuenta-db
-    plan: basic-256mb

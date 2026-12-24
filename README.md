@@ -12,7 +12,7 @@ Aplicación web para registrar ingresos y gastos familiares, consultar balances 
 
 ## Tecnologías
 
-Laravel 13, PHP 8.4, Blade, CSS, SQLite para desarrollo y PostgreSQL para despliegue en Render. Docker ejecuta la aplicación.
+Laravel 13, PHP 8.4, Blade, CSS, SQLite para desarrollo y PostgreSQL en Neon para despliegue en Render. Docker ejecuta la aplicación.
 
 ## Desarrollo local
 
@@ -32,7 +32,7 @@ Abre http://localhost:8080. La cuenta local de demostración es `demo@casacuenta
 
 ## Despliegue
 
-[Guía de despliegue](docs/despliegue.md). El Blueprint de Render utiliza servicios de pago y PostgreSQL. Revisa los costos antes de crearlos.
+[Guía de despliegue](docs/despliegue.md). El Blueprint utiliza Render Free y una base PostgreSQL externa en Neon.
 
 ## Decisiones técnicas
 
