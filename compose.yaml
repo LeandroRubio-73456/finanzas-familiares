@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      APP_NAME: CasaCuenta
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_KEY: ${APP_KEY:?Define APP_KEY en .env}
+      APP_URL: http://localhost:8080
+      APP_LOCALE: es
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /var/data/casacuenta.sqlite
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      QUEUE_CONNECTION: sync
+      DEMO_SEED: "true"
+    volumes:
+      - household-data:/var/data
+volumes:
+  household-data:
