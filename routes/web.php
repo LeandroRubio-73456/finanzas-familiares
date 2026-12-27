@@ -9,8 +9,9 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('guest')->group(function () {
     Route::view('/login', 'account', ['register' => false])->name('login');
     Route::view('/registro', 'account', ['register' => true])->name('register');
-    Route::post('/login', [AccountController::class, 'login'])->name('login.store');
-    Route::post('/registro', [AccountController::class, 'register'])->name('register.store');
+    // Cinco intentos por minuto desde la misma dirección: frena a quien prueba contraseñas.
+    Route::post('/login', [AccountController::class, 'login'])->middleware('throttle:5,1')->name('login.store');
+    Route::post('/registro', [AccountController::class, 'register'])->middleware('throttle:5,1')->name('register.store');
 });
 
 Route::middleware('auth')->group(function () {
