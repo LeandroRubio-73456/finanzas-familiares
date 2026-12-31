@@ -48,6 +48,27 @@ La demo local usa datos ficticios. Para agregar un integrante, esa persona debe 
 
 Se trabaja en USD. No hay conexión bancaria ni pagos. Para uso real se necesitan operación y copias de respaldo del servicio de base de datos.
 
+## Contribuir
+
+Las contribuciones son bienvenidas mediante pull requests a `main`.
+
+1. Haz un fork del repositorio y clónalo en tu equipo.
+2. Crea una rama para tu cambio, por ejemplo `feat/expense-filters` o `fix/monthly-balance`.
+3. Levanta el proyecto con los pasos de Desarrollo local y realiza tus cambios.
+4. Ejecuta las pruebas desde el contenedor con `docker compose exec app php artisan test`. Puedes aplicar el formato PHP con `docker compose exec app ./vendor/bin/pint`.
+5. Haz commits pequeños y enfocados siguiendo Conventional Commits en inglés, por ejemplo `fix: correct monthly balance calculation`.
+6. Abre una pull request hacia `main`. Escribe el título en inglés y describe qué cambió, por qué y cómo lo probaste. Si existe un issue relacionado, enlázalo.
+
+### Convenciones
+
+- Código, nombres de variables, tablas y rutas en inglés.
+- README, documentación e interfaz en español de Ecuador, con tuteo.
+- Comentarios en español cuando expliquen el motivo de una decisión.
+- Separa refactorizaciones y funcionalidades en cambios independientes.
+- No incluyas archivos `.env` ni credenciales en los commits.
+
+La construcción del contenedor se ejecuta automáticamente en GitHub Actions para las pull requests y los cambios a `main`.
+
 ## Licencia
 
 MIT. Consulta [LICENSE](LICENSE).
